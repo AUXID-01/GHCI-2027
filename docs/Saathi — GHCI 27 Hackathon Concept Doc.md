@@ -66,14 +66,11 @@ For the demo, Saathi takes Lakshmi from "I bake at home" to her first bulk-buyer
 
 ### Onboarding and her profile
 
-Every user starts with a short conversation, by voice or text: "Tell me about your business."
-
-1. **Consent first:** before anything else, Saathi says in her language what it saves and why, and asks her permission: *"Saathi remembers what you tell it so it can help you later. Is that okay?"*
-   - **If she says no,** she can still use Saathi, but nothing is saved. During that visit she can ask the Story Mentor and get Network Navigator suggestions, drafts and safety tips. Her profile, contact tracker and follow-ups are switched off.
-   - Saathi explains this once, in her language: *"Okay, I won't save anything. I can still help you right now, but I won't be able to remind you or remember your contacts."*
-   - If she later tries to save a contact, Saathi asks again, once: *"To remind you about this contact, I need to save it. Is that okay?"* It never pressures her or asks repeatedly.
-2. **Her profile:** from the conversation, Saathi builds a small profile that personalises every section.
+1. **She opens Saathi:** she visits the website in her phone's browser.
+2. **A few simple questions:** Saathi asks her a few simple questions about her business, and she answers by voice or text, starting with "Tell me about your business."
+3. **Her profile:** from her answers, Saathi builds a small profile that personalises every section.
    - **Draft fields (to be finalised):** business, city, stage, language, goal, main problem, constraints.
+4. **The sections are ready:** she goes straight into the sections below, which already know her business.
 
 ### The three sections
 
@@ -219,7 +216,6 @@ A standalone section for **business connections that bring money: buyers (includ
 | Voice-first | She talks, the app listens and replies aloud. Text input also works. No forms; onboarding is a conversation. |
 | Her language | She speaks in her language and Saathi replies aloud in her language. Demo: English plus at least one Indian language (Kannada and/or Hindi). Sources in any language are explained in her language. |
 | Simple to use | Works in her phone's browser with nothing to install. Three big sections with icons; one action per screen. |
-| Consent first | At the start of onboarding, Saathi says in her language what it saves and why, and asks her permission. If she says no, Saathi still helps her during that visit without saving anything; it asks again only once, when she tries to save a contact. Never any pressure. |
 | Tomorrow's step | Every answer ends with one concrete action she can do the next day. |
 | Her specifics | Advice uses her numbers, city and business, never "consider a marketing strategy". |
 | Cite everything | Stories, platform steps and place data link to their source; nothing invented. Illustrative examples are labelled as such. |
@@ -255,7 +251,7 @@ No existing tool combines voice-first, local-language access, story-grounded men
 
 **Demo story:** one founder, Lakshmi, from "I bake at home" to her first bulk-buyer conversation, by voice, in Kannada and/or Hindi (final demo languages: see §13). The demo covers **Onboarding → Mentor → Network Navigator only**; nothing depends on Business Tools.
 
-1. **Onboarding:** Saathi explains in her language what it saves and asks her consent. A short moment shows that consent is a real choice, not a forced accept: saying no still lets her use Saathi. Lakshmi says yes, describes her business by voice, and Saathi builds her profile.
+1. **Onboarding:** Lakshmi opens Saathi, answers a few simple questions about her business by voice, and Saathi builds her profile. The Mentor and Network Navigator sections are then ready for her.
 2. **Story Mentor:** she asks, "How did other home bakers price their products and find their first customers?" Saathi answers from matched founder stories, with names and links, and ends with Tomorrow's step.
 3. **Story Mentor fallback:** she asks something no story covers; the bot offers "more founder stories, or a general answer?"
 4. **Nearby Mentors:** matches an opted-in mentor (first name, city, expertise only) with a reason, drafts her intro and prepares her questions (uses our opt-in demo list, so the connection works live).
@@ -281,7 +277,6 @@ No existing tool combines voice-first, local-language access, story-grounded men
 | Risk | Mitigation |
 | --- | --- |
 | Other platforms' rules and her privacy (DPDP Act 2023) | Public information only; never reads anything behind a login; never logs in as her or keeps her passwords for other apps |
-| Her own data | Consent first: at the start of onboarding, Saathi says in her language what it saves and why, and asks her permission. She can say no and still use Saathi |
 | Shared family phones | Many users share a phone with family, so Saathi never shows her private details (profile, contacts, conversations) unless she asks |
 | Few businesses listed in small towns | We accept this; we check listings in our demo towns before the demo (§13) |
 | Wrong or made-up platform steps | Official help pages first, then a short list of trusted guides; public pages only; every step shows its source; otherwise "I couldn't find reliable steps for this" |
@@ -344,3 +339,5 @@ Each feature owner gathers the content for their own feature.
 ### Roadmap (after January)
 
 Business Tools (Idea Check, Paperwork Agent, Pitch & Grant Writer); an installable app; WhatsApp; reminders on her phone; sign-in with her phone number.
+
+Consent (asking her permission before saving what she tells Saathi) will be handled later.

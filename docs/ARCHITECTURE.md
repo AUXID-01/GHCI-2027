@@ -70,7 +70,7 @@ saathi/
 │   ├── registry.py               # Finds and loads features automatically
 │   ├── api/                      # Web server: routes, auth check, /chat, /features
 │   ├── language/                 # Speech-to-text, translation, text-to-speech
-│   ├── profile/                  # Consent, onboarding conversation, profile
+│   ├── profile/                  # Onboarding questions, profile
 │   ├── services/                 # Shared helpers: LLM, database (Supabase), search, tracing
 │   ├── mcp/                      # Helpers to run MCP servers and connect them to agents
 │   └── tests/
@@ -83,14 +83,14 @@ saathi/
 ├── web/                          # ③ SHARED FRONTEND (app shell)
 │   ├── src/
 │   │   ├── shell/                # Layout, tabs, navigation
-│   │   ├── onboarding/           # Consent + "tell me about your business"
+│   │   ├── onboarding/           # A few simple questions: "tell me about your business"
 │   │   ├── chat/                 # Generic chat screen (mic, text, audio, cards)
 │   │   ├── components/           # Shared UI pieces (buttons, cards, citations)
 │   │   └── features.ts           # Loads each feature's custom UI, if any
 │   └── package.json              # Web project + dependencies
 │
 ├── database/
-│   └── migrations/               # Core tables only (users, profiles, consent, messages)
+│   └── migrations/               # Core tables only (users, profiles, messages)
 │
 └── scripts/                      # Setup, seed data, new-feature generator
 ```
@@ -133,7 +133,7 @@ Planned contents:
 | `core/contracts.py` | Defines what core gives a feature (user, profile, message, history) and what a feature returns (text, sources, action cards, tomorrow's step). Lets both owners build in parallel from day 1. |
 | `core/registry.py` | Scans `features/` and plugs in every folder that has a `feature.py`. No manual wiring. |
 | `core/language/` | All voice and translation in one place. Features receive English text and return English text; core handles her language both ways. |
-| `core/profile/` | Consent, onboarding and the profile. Features only **read** the profile. |
+| `core/profile/` | Onboarding and the profile. Features only **read** the profile. |
 | `core/services/` | One wrapper per external service. Switching a provider happens in one place. |
 | `core/mcp/` | One standard way to start MCP servers and give their tools to agents. |
 | `core/api/` | The single entry point: auth, `/chat`, `/voice`, `/profile`, `/features`, and each feature's optional routes. |
@@ -165,7 +165,6 @@ class Profile(BaseModel):          # draft fields, to be finalised
 
 class Context(BaseModel):          # what core gives a feature
     user_id: str
-    consented: bool                 # False → feature must not save anything
     profile: Profile
     text: str                       # already translated to English by core
     history: list[dict] = []        # recent turns in this feature
@@ -207,11 +206,10 @@ router = APIRouter()                # optional extra endpoints, mounted at /feat
 3. **Each feature owns its data:** its own tables (prefixed `<name>_`), its own MCP servers, its own seed data.
 4. **Core never contains feature logic.** If a feature needs something new from core, it is added as a general service any feature could use.
 5. **Language is core's job.** Features work in English text only.
-6. **Consent is respected everywhere.** If `ctx.consented` is `False`, a feature must not save anything about the user.
-7. **Routing is by tab.** The tab the user is on decides which feature handles her message.
-8. **Contract changes need both owners to agree.** Everything else is changed freely inside your own folder.
-9. **No secrets in the repo.** Keys go in `saathi/.env`; only `saathi/.env.example` is committed.
-10. **No secrets in images.** Secrets (including the Supabase keys) come in only through `saathi/.env` at run time and are never built into a Docker image. `.dockerignore` excludes `.env`.
+6. **Routing is by tab.** The tab the user is on decides which feature handles her message.
+7. **Contract changes need both owners to agree.** Everything else is changed freely inside your own folder.
+8. **No secrets in the repo.** Keys go in `saathi/.env`; only `saathi/.env.example` is committed.
+9. **No secrets in images.** Secrets (including the Supabase keys) come in only through `saathi/.env` at run time and are never built into a Docker image. `.dockerignore` excludes `.env`.
 
 ---
 
@@ -233,12 +231,12 @@ No changes to core, the web shell, or other features.
 | --- | --- | --- |
 | 0 | Agree and commit `core/contracts.py` (both owners, ~1 hour) | Contract committed |
 | 1 | Repo init: `saathi/` with Python + web projects, `.env.example`, linting, CI with boundary check, `compose.yaml`, both Dockerfiles, `.dockerignore` | `docker compose up` starts an empty api and web; CI green |
-| 2 | Database: hosted Supabase project; core tables (users, profiles, consent, conversations, messages) + `migrate` command | Migrations run against Supabase |
+| 2 | Database: hosted Supabase project; core tables (users, profiles, conversations, messages) + `migrate` command | Migrations run against Supabase |
 | 3 | API skeleton: server, Supabase auth check, `/health` | A signed-in request (guest, then linked to Google) returns the same user id |
 | 4 | Core services: LLM, database, search, tracing wrappers | Each has a smoke test |
 | 5 | Language layer: speech-to-text, translation, text-to-speech | Indian-language audio in → correct English text |
 | 6 | Registry + `/chat` dispatcher (translate in → `handle()` → translate out → speech) | `_template` works end to end |
-| 7 | Onboarding: consent step, conversation, profile saved (or not, if declined) | A short spoken conversation produces a correct profile |
+| 7 | Onboarding: a few simple questions, profile built and saved | A short spoken conversation produces a correct profile |
 | 8 | MCP helper + template MCP server | `_template` calls an MCP tool |
 | 9 | Web shell: onboarding → tabs from `/features` → generic chat → custom UI slot | A new feature folder appears as a tab automatically |
 | 10 | Deploy the images (multi-stage production builds) + `docs/how-to-build-a-feature.md`; create `mentor/` and `navigator/` from the template | Both tabs say "hello" in an Indian language |

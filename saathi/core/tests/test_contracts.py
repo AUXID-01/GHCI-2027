@@ -12,7 +12,6 @@ from core.contracts import Action, Context, Profile, Reply
 def make_context(**overrides) -> Context:
     fields = {
         "user_id": "user-1",
-        "consented": True,
         "profile": Profile(),
         "text": "How do I find my first customers?",
     }
@@ -23,8 +22,8 @@ def make_context(**overrides) -> Context:
 # --- Profile -----------------------------------------------------------------
 
 def test_empty_profile_is_valid_because_profile_fills_in_gradually():
-    # Docs: profile is built from the onboarding conversation and stays empty
-    # if consent is declined, so every field must be optional.
+    # Docs: the profile is built gradually from her onboarding answers,
+    # so every field must be optional.
     profile = Profile()
     assert profile.business is None
     assert profile.city is None
@@ -59,23 +58,21 @@ def test_profile_rejects_constraints_that_are_not_a_list():
 
 # --- Context -----------------------------------------------------------------
 
-def test_context_carries_consent_profile_and_english_text():
-    ctx = make_context(consented=False, profile=Profile(city="Mysuru"))
-    assert ctx.consented is False
+def test_context_carries_profile_and_english_text():
+    ctx = make_context(profile=Profile(city="Mysuru"))
     assert ctx.profile.city == "Mysuru"
     assert ctx.text == "How do I find my first customers?"
     assert ctx.history == []
 
 
-def test_context_without_consent_flag_is_rejected_so_consent_is_never_assumed():
-    with pytest.raises(ValidationError) as err:
-        Context(user_id="user-1", profile=Profile(), text="hi")
-    assert any(e["loc"] == ("consented",) for e in err.value.errors())
+def test_context_has_exactly_the_fields_of_the_architecture_sketch():
+    # docs/ARCHITECTURE.md §6 sketch: user_id, profile, text, history (consent deferred).
+    assert set(Context.model_fields) == {"user_id", "profile", "text", "history"}
 
 
 @pytest.mark.parametrize("missing", ["user_id", "profile", "text"])
 def test_context_requires_user_profile_and_text(missing):
-    fields = {"user_id": "u", "consented": True, "profile": Profile(), "text": "hi"}
+    fields = {"user_id": "u", "profile": Profile(), "text": "hi"}
     del fields[missing]
     with pytest.raises(ValidationError):
         Context(**fields)

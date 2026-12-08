@@ -21,8 +21,7 @@ class Profile(BaseModel):
 
     Owned by core; features only read it. ALL FIELDS ARE DRAFT, to be
     finalised with the database design (concept doc §4, tech-notes).
-    Every field is optional because the profile is filled in gradually and
-    stays empty when the user declines consent.
+    Every field is optional because the profile is filled in gradually.
     """
 
     model_config = ConfigDict(use_attribute_docstrings=True)
@@ -57,13 +56,8 @@ class Context(BaseModel):
     user_id: str
     """Stable id of the user (guest or signed in), issued by core's auth."""
 
-    consented: bool
-    """Whether she agreed that Saathi may save things about her.
-    False means the feature must not save anything about the user.
-    Required, with no default, so no feature ever assumes consent."""
-
     profile: Profile
-    """Her profile (read-only for features). Empty if she declined consent."""
+    """Her profile, built from her onboarding answers (read-only for features)."""
 
     text: str
     """Her message, already translated to English by core."""

@@ -11,3 +11,5 @@ Line: `<time> | <author> | <label> | <event> | <details>`
 2026-12-08T15:14+0530 | Nandani2024-tech | folder skeleton, contracts and feature stubs | WARN | pre 2c60e8b | commit 6054ab2
 2026-12-08T15:14+0530 | Nandani2024-tech | folder skeleton, contracts and feature stubs | DRIFT ON TRACK | since start | through 6054ab2
 2026-12-08T15:35+0530 | Nandani2024-tech | share verify-commit state via git | PASS | pre de1b20b | commit: see git log for "chore(config): share verify-commit logs and state through git"
+2026-12-08T23:20+0530 | Nandani2024-tech | remove consent theory | PASS | pre 3b00d15 | commit: see git log for "refactor(docs,core): remove consent from docs and contract for now"
+2026-12-08T23:20+0530 | Nandani2024-tech | remove consent theory | DRIFT ON TRACK | since 6054ab2 | through 3b00d15

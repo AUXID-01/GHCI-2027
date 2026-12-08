@@ -28,7 +28,7 @@ ALLOWED_CORE = {"core.contracts", "core.services"}
 
 
 def make_context(**overrides) -> Context:
-    fields = {"user_id": "user-1", "consented": True, "profile": Profile(), "text": "Hello"}
+    fields = {"user_id": "user-1", "profile": Profile(), "text": "Hello"}
     fields.update(overrides)
     return Context(**fields)
 
@@ -56,12 +56,6 @@ def test_handle_returns_a_hello_reply_naming_the_feature():
     assert isinstance(reply, Reply)
     assert reply.text == f"Hello from {FOLDER}"
     assert reply.citations == [] and reply.actions == [] and reply.tomorrow_step is None
-
-
-def test_handle_still_answers_when_consent_is_declined():
-    # Concept doc §4: if she says no she can still use Saathi.
-    reply = asyncio.run(feature.handle(make_context(consented=False)))
-    assert isinstance(reply, Reply) and reply.text
 
 
 def test_router_is_an_empty_optional_router():
