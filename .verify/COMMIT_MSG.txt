@@ -1,0 +1,27 @@
+feat(core,features): add saathi skeleton, contract and feature stubs
+
+Create the saathi/ folder layout from ARCHITECTURE.md, the core/feature
+contract (Profile, Context, Action, Reply) from the agreed sketch, and
+hello-world feature stubs so both feature owners can build against the
+contract in parallel.
+
+Changes:
+- core: contracts.py with documented draft fields; consented is
+  required so no feature assumes consent; registry.py placeholder
+- features: _template, mentor, navigator with stub feature.py,
+  graph.py placeholder, README and the full feature folder layout
+- web, database, scripts, docker: empty folders and empty features.ts
+- config: root .gitignore and saathi/.env.example with empty keys
+
+Verification:
+- tests 54/54 pass (contract shape, defaults, validation errors,
+  feature metadata, handle() reply, import-boundary check)
+- hardcode check: PASS
+- complexity: n/a
+- ui review: n/a
+
+Known debt:
+- no pyproject.toml or pytest config yet; tests rely on globally
+  installed pytest, pydantic and fastapi (build step 1)
+- contracts.py still needs agreement from both owners
+- Kannada and Hindi feature titles need a native-speaker check

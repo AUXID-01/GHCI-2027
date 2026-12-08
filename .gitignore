@@ -1,5 +1,5 @@
-# Local verification workspace
-.verify/
+# # Local verification workspace
+# .verify/
 
 # Secrets (only saathi/.env.example is committed)
 saathi/.env
