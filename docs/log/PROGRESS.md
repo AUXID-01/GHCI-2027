@@ -38,3 +38,12 @@ Covered: 0/18 items · in progress: 3 · last updated: 2026-12-08
 - Gates: scope PASS · tests WARN · hardcode PASS · complexity SKIPPED · ui SKIPPED
 - Decisions: none
 - Known debt: no pyproject/pytest config yet (tests use globally installed pytest, pydantic, fastapi); contract needs both owners' agreement; kn/hi titles need native-speaker check
+
+### 2026-12-08 · share verify-commit state via git · commit: see git log for "chore(config): share verify-commit logs and state through git"
+- Built: mistake tally and run state moved to docs/log/ as shared, append-only logs (merge=union)
+- Built: state and drift written before the commit; fail counters as FAIL lines reset by PASS/WARN lines
+- Built: .verify/ ignored again as scratch only; .claude/settings.local.json ignored
+- Evidence: config and docs only; git check-attr and git check-ignore confirm the merge and ignore rules (no real merge exercised yet)
+- Gates: scope PASS · tests SKIPPED · hardcode PASS · complexity SKIPPED · ui SKIPPED
+- Decisions: none
+- Known debt: none

@@ -1,0 +1,4 @@
+# Append-only shared logs: on a merge, keep both sides' new lines.
+docs/log/STATE.md merge=union
+docs/log/MISTAKES.md merge=union
+docs/log/DECISIONS.md merge=union

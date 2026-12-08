@@ -1,5 +1,8 @@
-# # Local verification workspace
-# .verify/
+# Local verification scratch (shared logs live in docs/log/)
+.verify/
+
+# Personal Claude Code settings (shared settings are in .claude/settings.json)
+.claude/settings.local.json
 
 # Secrets (only saathi/.env.example is committed)
 saathi/.env
