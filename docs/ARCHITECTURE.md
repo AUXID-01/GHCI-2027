@@ -103,7 +103,7 @@ Every feature has the same shape:
 
 ```
 features/<name>/
-├── feature.py        # ★ The ONLY file core reads: name, title, icon, handle(), optional router
+├── feature.py        # ★ The ONLY file core reads: name, title, icon, contract version, handle(), optional pending() and router
 ├── graph.py          # The feature's agents / logic
 ├── prompts/          # Prompt text files, kept out of the code
 ├── mcp/              # The feature's own MCP servers
@@ -130,9 +130,9 @@ Planned contents:
 
 | Part | Purpose |
 | --- | --- |
-| `core/contracts.py` | Defines what core gives a feature (user, profile, message, history) and what a feature returns (text, sources, action cards, tomorrow's step). Lets both owners build in parallel from day 1. |
-| `core/registry.py` | Scans `features/` and plugs in every folder that has a `feature.py`. No manual wiring. |
-| `core/language/` | All voice and translation in one place. Features receive English text and return English text; core handles her language both ways. |
+| `core/contracts.py` | Defines what core gives a feature (ids, time, profile, what happened, history) and what a feature returns (status, spoken text, typed cards, sources, tomorrow's step), plus follow-ups and errors. Every text field says how core handles it. Lets both owners build in parallel from day 1. |
+| `core/registry.py` | Scans `features/` and plugs in every folder that has a `feature.py`, after checking its contract version. No manual wiring. |
+| `core/language/` | All voice and translation in one place. Features receive English text and return English text; core handles her language both ways, guided by each field's handling markers. |
 | `core/profile/` | Onboarding and the profile. Features only **read** the profile. |
 | `core/services/` | One wrapper per external service. Switching a provider happens in one place. |
 | `core/mcp/` | One standard way to start MCP servers and give their tools to agents. |
@@ -147,52 +147,53 @@ Planned contents:
 
 ---
 
-## 6. The contract (sketch)
+## 6. The contract (version 1)
 
-`core/contracts.py` — the shape is agreed; exact fields are finalised with the database design.
+`saathi/core/contracts.py` is the source of truth; this section summarises it. Profile fields stay draft until the database design. All models reject unknown fields; the models core gives a feature are read-only.
 
-```python
-from pydantic import BaseModel
+**What core gives a feature: `Context`**
 
-class Profile(BaseModel):          # draft fields, to be finalised
-    business: str | None = None
-    city: str | None = None
-    stage: str | None = None
-    language: str = "en"
-    goal: str | None = None
-    main_problem: str | None = None
-    constraints: list[str] = []
+| Field | Meaning |
+| --- | --- |
+| `user_id`, `conversation_id`, `turn_id`, `request_id` | Who, which conversation (features key their own state on it), which turn, which request (on every log line) |
+| `now` | The current time. Features never read the system clock, so tests and the demo never fake dates in code |
+| `profile` | Her profile: business, city, location, home-based, stage, language, goal, main problem, constraints (all draft) |
+| `trigger` | What happened: `Message` (English text, her original words, her language), `ActionTaken` (she tapped a block or option from the feature's last reply) or `NudgeOpened` (she tapped one of its follow-ups) |
+| `history` | Earlier turns of this conversation, typed, from core's message store |
 
-class Context(BaseModel):          # what core gives a feature
-    user_id: str
-    profile: Profile
-    text: str                       # already translated to English by core
-    history: list[dict] = []        # recent turns in this feature
+**What a feature returns: `Reply`**
 
-class Action(BaseModel):            # cards/buttons the generic UI can render
-    type: str                       # e.g. "copy_text" | "link" | "steps" | "checklist" | "confirm"
-    label: str
-    payload: dict = {}
+| Field | Meaning |
+| --- | --- |
+| `status` | `answer` (final, grounded), `general` (final, labelled as general), `question` (Saathi asks her something), `not_found` ("I couldn't find reliable information") |
+| `text` | What Saathi says: one to three short spoken sentences. No URLs, no lists, no Google Maps content |
+| `keep` | Names inside translated text that core leaves untranslated |
+| `blocks` | Typed cards: `Choice`, `CopyText` (draft in the reader's language), `Link`, `Steps` (each step cites a source), `Checklist`, `SafetyTip` (cites its advisory), `PlaceCard` (Google Places, shown not spoken), `MentorCard` (no contact fields), `ContactCard` (after someone agrees to share) |
+| `citations` | Typed sources: story, official page or trusted guide |
+| `tomorrow_step` | Required for `answer` and `general`; not allowed for `question` and `not_found` |
+| `events` | Things core should know about, e.g. `contact_logged` (to suggest Google sign-in) |
 
-class Reply(BaseModel):            # what a feature returns
-    text: str                       # English; core translates and speaks it
-    citations: list[dict] = []
-    actions: list[Action] = []
-    tomorrow_step: str | None = None
-```
+**Handling markers.** Every text field carries markers: `TRANSLATE` (into the reader's language), `SPEAK` (also read aloud), `KEEP` (never translated or spoken: names, addresses, URLs), `EPHEMERAL` (never stored: Google Maps content). Core's language layer and storage act on the markers, so core never needs feature-specific code. Tests check that every text field is marked and that the markers are combined consistently.
+
+**Also in the contract:** `Nudge` (a follow-up with a neutral spoken teaser and no names), `FeatureError` (code, message for her, retryable), `CONTRACT_VERSION`, and a JSON schema snapshot (`core/tests/contract_schema.json`) that the tests compare against.
 
 `features/<name>/feature.py` — the only file core reads:
 
 ```python
-from core.contracts import Context, Reply
+from datetime import datetime
 from fastapi import APIRouter
+from core.contracts import Context, Nudge, Reply
 
 NAME = "mentor"
 TITLE = {"en": "Mentor", "kn": "ಮಾರ್ಗದರ್ಶಕ", "hi": "मार्गदर्शक"}
 ICON = "users"
+CONTRACT = 1                        # the CONTRACT_VERSION this feature is written against
 
 async def handle(ctx: Context) -> Reply:
     ...                             # call this feature's logic (graph.py)
+
+async def pending(user_id: str, now: datetime) -> list[Nudge]:
+    ...                             # optional: follow-ups due when she opens Saathi
 
 router = APIRouter()                # optional extra endpoints, mounted at /features/<name>/
 ```
@@ -205,19 +206,21 @@ router = APIRouter()                # optional extra endpoints, mounted at /feat
 2. **Features import only `core.contracts` and `core.services`.** Never `core.api`, `core.registry` or another feature.
 3. **Each feature owns its data:** its own tables (prefixed `<name>_`), its own MCP servers, its own seed data.
 4. **Core never contains feature logic.** If a feature needs something new from core, it is added as a general service any feature could use.
-5. **Language is core's job.** Features work in English text only.
-6. **Routing is by tab.** The tab the user is on decides which feature handles her message.
-7. **Contract changes need both owners to agree.** Everything else is changed freely inside your own folder.
-8. **No secrets in the repo.** Keys go in `saathi/.env`; only `saathi/.env.example` is committed.
-9. **No secrets in images.** Secrets (including the Supabase keys) come in only through `saathi/.env` at run time and are never built into a Docker image. `.dockerignore` excludes `.env`.
+5. **Language is core's job.** Features work in English text only. Core translates and speaks each field as its markers say; a draft for someone else (`CopyText`) goes into that reader's language.
+6. **Routing is by tab.** The tab the user is on decides which feature handles her message. A tap on a block or a nudge always goes to the feature that made it, whatever the tab.
+7. **Contract changes need both owners to agree.** Each change bumps `CONTRACT_VERSION` and refreshes the schema snapshot (`python -m scripts.dump_contract_schema`). Core refuses to load a feature whose `CONTRACT` differs. Everything else is changed freely inside your own folder.
+8. **Google Maps content is shown, never spoken or stored.** Place names and addresses go only in `PlaceCard` blocks, with "Google Maps" attribution in the card; `Reply.text` never repeats them; core stores only the `place_id`.
+9. **Features use `ctx.now`, never the system clock.**
+10. **No secrets in the repo.** Keys go in `saathi/.env`; only `saathi/.env.example` is committed.
+11. **No secrets in images.** Secrets (including the Supabase keys) come in only through `saathi/.env` at run time and are never built into a Docker image. `.dockerignore` excludes `.env`.
 
 ---
 
 ## 8. Adding a new feature (e.g. Business Tools later)
 
 1. Copy `saathi/features/_template/` to `saathi/features/<new_name>/`.
-2. Set `NAME`, `TITLE`, `ICON` in `feature.py`.
-3. Write the logic in `graph.py` and return a `Reply` from `handle()`.
+2. Set `NAME`, `TITLE`, `ICON` and `CONTRACT` in `feature.py`.
+3. Write the logic in `graph.py` and return a `Reply` from `handle()`. Add `pending()` if the feature has follow-ups.
 4. Add tables in `migrations/` (prefixed `<new_name>_`) and tools in `mcp/` if needed; run the `migrate` command. Add any extra Python packages as a `<new_name>` optional group in `pyproject.toml`.
 5. Restart. In development the code is mounted into the containers and reloads on save, so the folder appears without a rebuild. For production, rebuild and restart the api container (`docker compose up --build api`). The feature appears as a new tab automatically.
 
@@ -234,11 +237,11 @@ No changes to core, the web shell, or other features.
 | 2 | Database: hosted Supabase project; core tables (users, profiles, conversations, messages) + `migrate` command | Migrations run against Supabase |
 | 3 | API skeleton: server, Supabase auth check, `/health` | A signed-in request (guest, then linked to Google) returns the same user id |
 | 4 | Core services: LLM, database, search, tracing wrappers | Each has a smoke test |
-| 5 | Language layer: speech-to-text, translation, text-to-speech | Indian-language audio in → correct English text |
-| 6 | Registry + `/chat` dispatcher (translate in → `handle()` → translate out → speech) | `_template` works end to end |
-| 7 | Onboarding: a few simple questions, profile built and saved | A short spoken conversation produces a correct profile |
+| 5 | Language layer: speech-to-text, translation, text-to-speech, driven by the contract's handling markers (protected names, drafts in the reader's language) | Indian-language audio in → correct English text; a reply's marked fields come back translated and spoken correctly |
+| 6 | Registry (with the contract version check) + `/chat` dispatcher (translate in → `handle()` → translate out → speech), tap and nudge routing, `pending()` on app open, timeouts and `FeatureError` handling; core stores replies without `EPHEMERAL` fields | `_template` works end to end |
+| 7 | Onboarding: a few simple questions, profile built and saved, including her location (confirmed on a Google map, or looked up from the area she names) | A short spoken conversation produces a correct profile |
 | 8 | MCP helper + template MCP server | `_template` calls an MCP tool |
-| 9 | Web shell: onboarding → tabs from `/features` → generic chat → custom UI slot | A new feature folder appears as a tab automatically |
+| 9 | Web shell: onboarding → tabs from `/features` → generic chat rendering every block type (Google Maps attribution in place cards, private blocks collapsed) → follow-ups on open → custom UI slot | A new feature folder appears as a tab automatically |
 | 10 | Deploy the images (multi-stage production builds) + `docs/how-to-build-a-feature.md`; create `mentor/` and `navigator/` from the template | Both tabs say "hello" in an Indian language |
 
 **While the shared base is being built**, the other owner works without waiting: collects content (story cards or Playbook cards), designs their feature's tables and tools, and builds `graph.py` against a mock `Context`.

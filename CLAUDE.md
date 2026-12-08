@@ -27,7 +27,7 @@ Later (roadmap, do not build): Business Tools (Idea Check, Paperwork Agent, Pitc
 - **No patches:** state the root cause before fixing. No empty or swallowed exceptions, no sleep-to-fix-timing, no disabled or weakened tests, no workaround flags.
 - **Errors:** log them and show the user what to do. Never silently fall back to fake data.
 - **Secrets:** only through `saathi/.env` at run time. Never in code, never in an image. Only `.env.example` is committed.
-- **Product rules the code must respect:** cite sources; say "I couldn't find reliable information" instead of guessing; never log in to other platforms as the user; only public information; safety tips wherever money or strangers are involved.
+- **Product rules the code must respect:** cite sources; say "I couldn't find reliable information" instead of guessing; never log in to other platforms as the user; only public information; safety tips wherever money or strangers are involved; Google Maps content (place names, addresses) is shown in place cards, never read aloud and never stored (only the `place_id`).
 - **Tests:** every task ships with tests (happy path, edge cases, failure cases). Run them and show the output before saying done.
 
 ## How we work

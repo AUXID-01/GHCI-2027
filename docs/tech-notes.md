@@ -9,7 +9,7 @@ Technical decisions moved out of the concept doc (Dec 7, 2026). The concept doc 
 - One person builds the shared base first: voice and language, sign-in, user profile, app shell, API, and a way to plug features in.
 - Then each teammate owns one feature folder: Mentor or Network Navigator. Features never depend on each other.
 - The shared base owns the user profile. Mentor and Navigator only read it. Business Tools (later) may add fields.
-- Profile fields are finalised when we design the database (draft: business, city, stage, language, goal, main problem, constraints).
+- Profile fields are finalised when we design the database (draft: business, city, location, home-based, stage, language, goal, main problem, constraints). The core/feature contract is `saathi/core/contracts.py`, summarised in ARCHITECTURE §6.
 - Follow-up reminders and the Connection Tracker are shown in-app on her next visit (no push).
 
 ## Repo layout
@@ -47,9 +47,12 @@ Technical decisions moved out of the concept doc (Dec 7, 2026). The concept doc 
 ## Nearby-business data
 
 - Google Places API. OpenStreetMap only as a free fallback; thin small-town coverage is accepted.
-- Store only the place ID (e.g. in the Connection Tracker). Fetch name, address and other details fresh whenever they're shown.
-- Show Google attribution wherever Places results appear.
+- Store only the place ID (e.g. in the Connection Tracker). Fetch name, address and other details fresh whenever they're shown. In the contract, these fields are `EPHEMERAL`: core never stores them.
+- Show the attribution "Google Maps" (exact words, never translated) inside each place card.
+- Places content is shown, never read aloud: the Google Maps Platform Terms (3.2.3) restrict using Google Maps content with text-to-speech. Saathi says how many places it found and why; names and addresses appear only in place cards. To confirm: we read the current clause ourselves before the Navigator is built.
 - Never show Places results on a non-Google map.
+- If the OpenStreetMap fallback is used, its results carry OpenStreetMap's own attribution.
+- Her location: her phone's location, confirmed on a Google map, or the area she names, looked up by core. Coordinates looked up through Google are refreshed within 30 days (Places policies).
 - Google needs a billing account even within the free monthly allowance; one of us sets it up with a spending cap, before the Places coverage test.
 
 ## Search
@@ -68,6 +71,9 @@ Technical decisions moved out of the concept doc (Dec 7, 2026). The concept doc 
 
 - Speech and translation via Sarvam or Bhashini (not yet chosen).
 - Demo: English plus Kannada and/or Hindi (final languages still open).
+- Core translates and speaks each reply field as its contract markers say. Names listed in `Reply.keep` are protected from translation; if a protected name does not come back intact, core treats it as a translation error (logged and shown), never as a correct reply.
+- Translation uses an everyday (colloquial) register, not formal, where the provider offers it.
+- The provider is chosen with a test set of 30–50 real utterances that include ₹ amounts, names and places, by measured error rate.
 
 ## Content plan
 
@@ -85,6 +91,8 @@ Deadlines may move once the submission deadline and rounds are confirmed.
 1. **Places call costs:** fetching details fresh each time the tracker is shown means billed calls per contact. A low spending cap could run out mid-demo, and an API failure means the tracker can't show names. Consider limiting each call to the fields we need and watching usage before demo day.
 2. **Search API:** not yet chosen. Story Mentor and Platform Guide share it, so the choice affects cost and the Mentor owner's work.
 3. ~~**Auth service:** anonymous sign-in plus linking to a Google account needs an auth service that supports both.~~ **Decided:** Supabase Auth. The shared-base builder confirms anonymous sign-in → Google linking works in step 3 of the build order.
+4. **Mentor acceptance email:** a mentor receives her request by email with a one-time link to accept or decline (concept doc §6.1). The email service is not yet chosen; it is a new dependency of the mentor feature.
+5. **Google text-to-speech clause:** confirm the current wording of Google Maps Platform Terms 3.2.3 before the Navigator is built (see "Nearby-business data").
 
 ## Decided (previously open)
 

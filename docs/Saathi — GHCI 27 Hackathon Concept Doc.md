@@ -62,14 +62,15 @@ For the demo, Saathi takes Lakshmi from "I bake at home" to her first bulk-buyer
 
 **Where she uses it:** in her phone's web browser. There is nothing to install. (An installable app, WhatsApp and reminders on her phone are on the roadmap.)
 
-**Getting started:** she can start without signing up; Saathi remembers her on her phone. She can optionally sign in with Google to keep her history if she changes phone. Saathi gently suggests this after she sends her first message to a contact.
+**Getting started:** she can start without signing up; Saathi remembers her on her phone. She can optionally sign in with Google to keep her history if she changes phone. Saathi gently suggests this after she logs her first contact in the Connection Tracker.
 
 ### Onboarding and her profile
 
 1. **She opens Saathi:** she visits the website in her phone's browser.
 2. **A few simple questions:** Saathi asks her a few simple questions about her business, and she answers by voice or text, starting with "Tell me about your business."
 3. **Her profile:** from her answers, Saathi builds a small profile that personalises every section.
-   - **Draft fields (to be finalised):** business, city, stage, language, goal, main problem, constraints.
+   - **Draft fields (to be finalised):** business, city, location, home-based or not, stage (idea / first sales / growing), language, goal, main problem, constraints.
+   - **Where she works:** she shares her phone's location once and confirms it on a map, or names her area. Nearby businesses and mentors are measured from there.
 4. **The sections are ready:** she goes straight into the sections below, which already know her business.
 
 ### The three sections
@@ -124,6 +125,7 @@ A standalone section that gives every founder a been-there mentor: a real person
 
 - An **explicit opt-in list** of real mentors (local founders, SHG leaders, incubators, women's chambers).
 - **Privacy (DPDP Act 2023):** only the mentor's first name, city and expertise are shown. Contact details are shared only after the mentor accepts the request.
+- **How a mentor accepts:** when she asks to connect, Saathi emails the mentor her request with a one-time link to accept or decline. Mentors need no Saathi account. The answer shows the next time she opens Saathi; if the mentor accepted, she then sees the contact details.
 - Matches by business type, stage, language and distance, and shows **why** each match fits.
 - Drafts the intro message for her to send, and prepares her questions before the call.
 - Stays one-to-one: no groups or community features.
@@ -165,15 +167,16 @@ A standalone section for **business connections that bring money: buyers (includ
 ### 7.1 Building blocks
 
 1. **Goal Router:** works out which money connection she wants (buyers, partners or suppliers) and asks the few numbers it needs (capacity, lowest price, delivery radius, monthly quantity).
-2. **Finding nearby businesses:** Saathi finds nearby businesses from public map listings. In small towns there may be few listings.
+2. **Finding nearby businesses:** Saathi finds businesses near where she works from public map listings (Google Maps). In small towns there may be few listings.
+   - Saathi tells her aloud how many it found and why they fit; each business's name and address appear on a card with "Google Maps" attribution and a button to open it in Google Maps. Names and addresses are shown, not read aloud (Google Maps terms).
 3. **Platform Guide:** finds and explains platforms and website flows **on its own from public web information**: where to go, how to sign up, how to post or contact. Every step shows its source.
    - **Where it looks:** first the platform's **own official help or FAQ pages** (e.g. a marketplace's seller help pages), then a short list of trusted guides.
    - Saathi only reads public pages, never anything behind a login, and always shows where the information came from.
    - If nothing reliable is found, it says: *"I couldn't find reliable steps for this."* It never invents steps.
    - **Playbook cards (optional):** any hand-written cards our team finishes are used first, as a quality boost. The Navigator must work without them.
-4. **Guide → Draft → Safety tip:** explains by voice, drafts the message, walk-in script or post, and attaches a safety tip. **She** sends or posts it.
-5. **Connection Tracker:** who she contacted, where, when, and status (sent / replied / meeting booked / deal).
-   - **Follow-up:** after 2 days, the reminder shows the next time she opens Saathi: *"You messaged Café Aroma 2 days ago. Any reply?"*
+4. **Guide → Draft → Safety tip:** explains by voice, drafts the message, walk-in script or post (in the language of the person it is for), and attaches a safety tip taken from a public safety advisory and cited. **She** sends or posts it.
+5. **Connection Tracker:** who she contacted, how (message / visit / call), when, and status (contacted / replied / meeting booked / deal / closed).
+   - **Follow-up:** after 2 days, the next time she opens Saathi a neutral reminder appears: *"You have a follow-up. Shall I show it?"* Only when she taps it does Saathi show the details: *"You messaged Café Aroma 2 days ago. Any reply?"*
    - **Help with replies:** she tells the bot what happened, by voice or text (e.g. "The café owner is asking if I can supply 20 cakes every Saturday and wants a discount"). The bot suggests a reply and next steps.
 
 | Goal | Who to reach | Where |
@@ -194,7 +197,7 @@ A standalone section for **business connections that bring money: buyers (includ
 4. **Enquiry kit:** a walk-in script in her language and a short message asking about minimum order, price per kg or per box, delivery, and whether she can try a small first order.
 5. **Safety and money tips:** compare at least two quotes; for an unknown online seller, order a small sample first and never pay the full amount in advance; never share an OTP with another person.
 6. She visits one wholesaler and messages another; the tracker logs both.
-7. Two days later, on opening Saathi: "You messaged the packaging wholesaler 2 days ago. Any reply?" She says: "They want a 500-box minimum." The bot suggests asking for a smaller first order or splitting an order with another local baker, and drafts the reply.
+7. Two days later, on opening Saathi she sees she has a follow-up and taps it: "You messaged the packaging wholesaler 2 days ago. Any reply?" She says: "They want a 500-box minimum." The bot suggests asking for a smaller first order or splitting an order with another local baker, and drafts the reply.
 
 ### 7.3 Scenario B: finding bulk buyers (main example)
 
@@ -207,7 +210,7 @@ A standalone section for **business connections that bring money: buyers (includ
 5. **Meeting prep:** "They may ask for a discount. Don't go below ₹350; offer a free tasting box instead."
 6. **Safety and money tips:** take a 50% advance on first bulk orders; never pay a "registration fee" to a buyer; meet at their shop.
 7. She visits 2 cafés and messages 1 gym; the tracker logs all 3.
-8. Two days later, on opening Saathi: "You visited Café Aroma 2 days ago. Any reply?" She says: "The café will try 5 cakes." The bot gives her a **"what to agree on" checklist**: quantity, price, payment date, delivery, unsold items. *This is a checklist, not legal advice.* The bot sets a one-week check-in, shown when she next opens Saathi.
+8. Two days later, on opening Saathi she sees she has a follow-up and taps it: "You visited Café Aroma 2 days ago. Any reply?" She says: "The café will try 5 cakes." The bot gives her a **"what to agree on" checklist**: quantity, price, payment date, delivery, unsold items. *This is a checklist, not legal advice.* The bot sets a one-week check-in, shown when she next opens Saathi.
 
 ## 8. Design rules across all sections
 
@@ -216,15 +219,15 @@ A standalone section for **business connections that bring money: buyers (includ
 | Voice-first | She talks, the app listens and replies aloud. Text input also works. No forms; onboarding is a conversation. |
 | Her language | She speaks in her language and Saathi replies aloud in her language. Demo: English plus at least one Indian language (Kannada and/or Hindi). Sources in any language are explained in her language. |
 | Simple to use | Works in her phone's browser with nothing to install. Three big sections with icons; one action per screen. |
-| Tomorrow's step | Every answer ends with one concrete action she can do the next day. |
+| Tomorrow's step | Every final answer ends with one concrete action she can do the next day. Questions Saathi asks her, and "I couldn't find reliable information", do not. |
 | Her specifics | Advice uses her numbers, city and business, never "consider a marketing strategy". |
 | Cite everything | Stories, platform steps and place data link to their source; nothing invented. Illustrative examples are labelled as such. |
 | Know the limits | When Saathi doesn't have grounded information, it says so and asks before giving a general answer. It never confirms rules in the Mentor section. |
-| Safety | Prompts wherever money or strangers are involved: no advance fees, never share an OTP with another person, verified contacts first, meet in public places. (Typing an OTP into the app you are signing in to is not sharing it.) |
+| Safety | Prompts wherever money or strangers are involved: no advance fees, never share an OTP with another person, verified contacts first, meet in public places. (Typing an OTP into the app you are signing in to is not sharing it.) Tips come from public safety advisories and are cited. |
 | Easy start | She can start without signing up; Saathi remembers her on her phone. She can optionally sign in with Google to keep her history. |
-| Private on a shared phone | Saathi never shows her private details unless she asks. |
+| Private on a shared phone | Saathi never shows her private details unless she asks. Contacts, drafts and follow-up details stay collapsed until she taps them, and are not read aloud before that. |
 | She acts, Saathi guides | No automated actions in other apps; no stored passwords for other platforms. |
-| Follow-ups | Reminders show when she next opens Saathi. |
+| Follow-ups | A neutral reminder shows when she next opens Saathi; the details appear only after she taps it. |
 
 ## 9. Competitive landscape
 
@@ -254,9 +257,9 @@ No existing tool combines voice-first, local-language access, story-grounded men
 1. **Onboarding:** Lakshmi opens Saathi, answers a few simple questions about her business by voice, and Saathi builds her profile. The Mentor and Network Navigator sections are then ready for her.
 2. **Story Mentor:** she asks, "How did other home bakers price their products and find their first customers?" Saathi answers from matched founder stories, with names and links, and ends with Tomorrow's step.
 3. **Story Mentor fallback:** she asks something no story covers; the bot offers "more founder stories, or a general answer?"
-4. **Nearby Mentors:** matches an opted-in mentor (first name, city, expertise only) with a reason, drafts her intro and prepares her questions (uses our opt-in demo list, so the connection works live).
+4. **Nearby Mentors:** matches an opted-in mentor (first name, city, expertise only) with a reason, drafts her intro and prepares her questions. Saathi emails the mentor her request; a mentor from our opt-in demo list accepts through the emailed link, so the connection works live, and she sees the contact details on her next visit.
 5. **Network Navigator:** finds nearby cafés and a gym, generates the pitch kit and safety tips, and logs the contacts.
-6. **Follow-up:** on reopening, "You visited Café Aroma 2 days ago. Any reply?" She describes the reply by voice; the bot drafts a response and the "what to agree on" checklist.
+6. **Follow-up:** on reopening, she sees a follow-up reminder and taps it: "You visited Café Aroma 2 days ago. Any reply?" She describes the reply by voice; the bot drafts a response and the "what to agree on" checklist.
 7. **Roadmap slide:** Business Tools (Idea Check, Paperwork Agent, Pitch & Grant Writer) for capital and paperwork; an installable app, WhatsApp, reminders on her phone, and sign-in with her phone number. Key line: *"The Navigator brings capital the fastest way: through paying customers."*
 
 **Scope we accept:** the January demo covers 2 of the 4 unfair advantages (network and mentor). Peers are covered through the Story Mentor (learning from peers' journeys); capital and paperwork are on the roadmap slide.
@@ -277,10 +280,10 @@ No existing tool combines voice-first, local-language access, story-grounded men
 | Risk | Mitigation |
 | --- | --- |
 | Other platforms' rules and her privacy (DPDP Act 2023) | Public information only; never reads anything behind a login; never logs in as her or keeps her passwords for other apps |
-| Shared family phones | Many users share a phone with family, so Saathi never shows her private details (profile, contacts, conversations) unless she asks |
+| Shared family phones | Many users share a phone with family, so Saathi never shows her private details (profile, contacts, conversations) unless she asks; follow-up reminders are neutral and details stay collapsed until she taps them. A per-person lock is planned later |
 | Few businesses listed in small towns | We accept this; we check listings in our demo towns before the demo (§13) |
 | Wrong or made-up platform steps | Official help pages first, then a short list of trusted guides; public pages only; every step shows its source; otherwise "I couldn't find reliable steps for this" |
-| Lost history | If she changes phone or clears her browser without signing in with Google, her history is lost. Saathi gently suggests Google sign-in after she sends her first message to a contact |
+| Lost history | If she changes phone or clears her browser without signing in with Google, her history is lost. Saathi gently suggests Google sign-in after she logs her first contact |
 | Mentor privacy | Explicit opt-in; only first name, city and expertise shown; contact only after the mentor accepts |
 | Impersonating real founders | Bot attributes ("Priya wrote…"), never speaks as them; every answer links to the source |
 | Illustrative stories mistaken for real ones | Every made-up example is labelled "Illustrative example — to be replaced with a real, cited story" |
@@ -289,7 +292,7 @@ No existing tool combines voice-first, local-language access, story-grounded men
 | "Find more stories" pulls in poor sources | Only a short list of trusted public sites; new stories checked and always shown with their source |
 | Low-literacy users stuck in other apps | Voice walkthroughs in her language, one platform at a time |
 | Scams and harassment when contacting strangers | Safety prompts, verified contacts first, advance-payment and meeting tips |
-| Cold messages ignored | Suggest 3–4 contacts at once, specific messages, set expectations ("1 in 3 replying is normal") |
+| Cold messages ignored | Suggest 3–4 contacts at once, specific messages, set expectations that many messages get no reply |
 | Buyer deals going wrong | "What to agree on" checklist (quantity, price, payment date, delivery, unsold items); clearly not legal advice |
 | Mentor supply | Opt-in mentor list seeded via SHGs, incubators, WEP chapters and the AnitaB.org community; give-back loop invites successful users to share stories or mentor |
 | No reminders on her phone yet | Follow-up shown when she next opens Saathi; she describes replies by voice or text |
@@ -309,7 +312,7 @@ Every requirement from the theme and PS1 maps to a specific part of Saathi. Item
 | **Unfair advantage 4: someone for paperwork** | *Roadmap:* Paperwork Agent. Now: Mentor shares founders' experiences with an official link |
 | **Outcome: pressure-test idea on market, competitors, unit economics** | *Roadmap:* Idea Check — Go / Fix / Rethink |
 | **Outcome: pitch, plan or grant in the founder's own language** | *Roadmap:* Pitch & Grant Writer with read-back. Now: Navigator pitch kit in her language |
-| **Outcome: registration, licensing, GST, compliance; match to schemes or mentors** | Nearby Mentors now; *roadmap:* Paperwork Agent |
+| **Outcome: registration, licensing, GST, compliance; match to schemes or mentors** | Now: mentor matching only (Nearby Mentors). Registration, licensing, GST, compliance and scheme matching: *roadmap* (Paperwork Agent) |
 | **Outcome: run the day-to-day (pricing, storefront, customer messaging)** | Navigator price sheet, buyer messaging and reply coaching; Story Mentor pricing stories |
 | **Strong entry: works for low digital literacy** | Voice in and out, conversational onboarding, one action per screen, works in her phone's browser with nothing to install |
 | **Strong entry: at least one Indian language besides English** | Replies in the user's language; demo in Kannada and/or Hindi |

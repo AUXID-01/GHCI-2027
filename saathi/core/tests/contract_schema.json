@@ -1,0 +1,1345 @@
+{
+  "Context": {
+    "$defs": {
+      "ActionTaken": {
+        "additionalProperties": false,
+        "description": "She tapped a block from the feature's previous reply in this conversation.\n\nCore has already checked that the block (and option) belong to that reply.",
+        "properties": {
+          "block_id": {
+            "description": "The `id` of the block she tapped.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Block Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "action",
+            "default": "action",
+            "description": "Which trigger this is.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "option_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "^\\S+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The option she chose, for a `Choice` block; None for other blocks.",
+            "title": "Option Id"
+          }
+        },
+        "required": [
+          "block_id"
+        ],
+        "title": "ActionTaken",
+        "type": "object"
+      },
+      "GeoPoint": {
+        "additionalProperties": false,
+        "description": "Where she works from: the centre for nearby searches and mentor distance.",
+        "properties": {
+          "captured_at": {
+            "description": "When the location was taken or looked up.",
+            "format": "date-time",
+            "title": "Captured At",
+            "type": "string"
+          },
+          "lat": {
+            "description": "Latitude in degrees.",
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "description": "Longitude in degrees.",
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Lng",
+            "type": "number"
+          },
+          "source": {
+            "description": "\"device\": her phone's location, which she confirmed on a map.\n\"geocoded\": looked up from the area she named; core refreshes it within\n30 days (Google Maps terms).",
+            "enum": [
+              "device",
+              "geocoded"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lat",
+          "lng",
+          "source",
+          "captured_at"
+        ],
+        "title": "GeoPoint",
+        "type": "object"
+      },
+      "Message": {
+        "additionalProperties": false,
+        "description": "She said or typed something.",
+        "properties": {
+          "kind": {
+            "const": "message",
+            "default": "message",
+            "description": "Which trigger this is.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "language": {
+            "description": "The language she used for this message.",
+            "enum": [
+              "en",
+              "kn",
+              "hi"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "original_text": {
+            "description": "Her message exactly as she said or typed it, before translation.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Original Text",
+            "type": "string"
+          },
+          "text": {
+            "description": "Her message in English, translated by core if she used another language.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "original_text",
+          "language"
+        ],
+        "title": "Message",
+        "type": "object"
+      },
+      "NudgeOpened": {
+        "additionalProperties": false,
+        "description": "She tapped one of the feature's nudges (from any tab).",
+        "properties": {
+          "kind": {
+            "const": "nudge",
+            "default": "nudge",
+            "description": "Which trigger this is.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "nudge_id": {
+            "description": "The `id` of the nudge she tapped.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Nudge Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nudge_id"
+        ],
+        "title": "NudgeOpened",
+        "type": "object"
+      },
+      "Profile": {
+        "additionalProperties": false,
+        "description": "What Saathi knows about the founder's business, built during onboarding.\n\nOwned by core; features only read it. ALL FIELDS ARE DRAFT, to be\nfinalised with the database design (concept doc §4, tech-notes).\nEvery field is optional because the profile is filled in gradually.",
+        "properties": {
+          "business": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft. What she makes or sells, in her own words (e.g. \"home bakery\").",
+            "title": "Business"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft. Town or city she works from.",
+            "title": "City"
+          },
+          "constraints": {
+            "default": [],
+            "description": "Draft. Limits she mentions (e.g. works from home, limited time or budget).",
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "title": "Constraints",
+            "type": "array"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft. What she wants to achieve next, in her own words.",
+            "title": "Goal"
+          },
+          "home_based": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft. Whether she runs the business from home.",
+            "title": "Home Based"
+          },
+          "language": {
+            "default": "en",
+            "description": "Draft. The language she speaks; core translates to and from it.",
+            "enum": [
+              "en",
+              "kn",
+              "hi"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/GeoPoint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft. Where she works from; needed for nearby businesses and mentors."
+          },
+          "main_problem": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft. The biggest problem she is facing right now.",
+            "title": "Main Problem"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "enum": [
+                  "idea",
+                  "first_sales",
+                  "growing"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft. How far along the business is.",
+            "title": "Stage"
+          }
+        },
+        "title": "Profile",
+        "type": "object"
+      },
+      "Turn": {
+        "additionalProperties": false,
+        "description": "One earlier turn of the conversation, from core's message store.",
+        "properties": {
+          "at": {
+            "description": "When the turn happened.",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "role": {
+            "description": "Who spoke: the founder or Saathi.",
+            "enum": [
+              "user",
+              "saathi"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "text": {
+            "description": "What was said, in English. For a tap, core records the chosen label.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "text",
+          "at"
+        ],
+        "title": "Turn",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Everything core gives a feature for one trigger. Read-only.",
+    "properties": {
+      "conversation_id": {
+        "description": "The conversation this turn belongs to. Key the feature's own state on it.",
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Conversation Id",
+        "type": "string"
+      },
+      "history": {
+        "default": [],
+        "description": "Earlier turns of this conversation, oldest first.",
+        "items": {
+          "$ref": "#/$defs/Turn"
+        },
+        "title": "History",
+        "type": "array"
+      },
+      "now": {
+        "description": "The current time. Features use this, never the system clock.",
+        "format": "date-time",
+        "title": "Now",
+        "type": "string"
+      },
+      "profile": {
+        "$ref": "#/$defs/Profile",
+        "description": "Her profile, built from her onboarding answers."
+      },
+      "request_id": {
+        "description": "This request; core puts it on every log line and trace.",
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Request Id",
+        "type": "string"
+      },
+      "trigger": {
+        "description": "What happened: a message, a tap on a block, or a tap on a nudge.",
+        "discriminator": {
+          "mapping": {
+            "action": "#/$defs/ActionTaken",
+            "message": "#/$defs/Message",
+            "nudge": "#/$defs/NudgeOpened"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Message"
+          },
+          {
+            "$ref": "#/$defs/ActionTaken"
+          },
+          {
+            "$ref": "#/$defs/NudgeOpened"
+          }
+        ],
+        "title": "Trigger"
+      },
+      "turn_id": {
+        "description": "This turn, unique within the conversation.",
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Turn Id",
+        "type": "string"
+      },
+      "user_id": {
+        "description": "Stable id of the user (guest or signed in), issued by core's auth.",
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "User Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "user_id",
+      "conversation_id",
+      "turn_id",
+      "request_id",
+      "now",
+      "profile",
+      "trigger"
+    ],
+    "title": "Context",
+    "type": "object"
+  },
+  "Nudge": {
+    "additionalProperties": false,
+    "description": "A follow-up shown when she opens Saathi, e.g. \"any reply from the café?\".\n\nOnly the neutral teaser is shown and read aloud; details (names, places)\ncome in the feature's reply after she taps it (shared phones).",
+    "properties": {
+      "due_at": {
+        "description": "When the follow-up becomes due.",
+        "format": "date-time",
+        "title": "Due At",
+        "type": "string"
+      },
+      "id": {
+        "description": "Unique for this user within the feature; comes back in `NudgeOpened`.",
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Id",
+        "type": "string"
+      },
+      "teaser": {
+        "description": "A neutral line with no names, e.g. \"You have a follow-up. Shall I show it?\".",
+        "minLength": 1,
+        "pattern": "\\S",
+        "title": "Teaser",
+        "type": "string",
+        "x-handling": [
+          "translate",
+          "speak"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "due_at",
+      "teaser"
+    ],
+    "title": "Nudge",
+    "type": "object"
+  },
+  "Reply": {
+    "$defs": {
+      "Checklist": {
+        "additionalProperties": false,
+        "description": "Points to check or agree on, e.g. \"what to agree on\" with a buyer.",
+        "properties": {
+          "id": {
+            "description": "Unique within the reply; comes back in `ActionTaken` when she taps it.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "description": "The points.",
+            "items": {
+              "$ref": "#/$defs/ChecklistItem"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A caveat shown under the list, e.g. \"This is a checklist, not legal advice\".",
+            "title": "Note",
+            "x-handling": [
+              "translate"
+            ]
+          },
+          "private": {
+            "default": false,
+            "description": "True: collapsed and not read aloud until she taps it (shared phones).",
+            "title": "Private",
+            "type": "boolean"
+          },
+          "title": {
+            "description": "What the checklist is for.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          },
+          "type": {
+            "const": "checklist",
+            "default": "checklist",
+            "description": "Which block this is.",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "items"
+        ],
+        "title": "Checklist",
+        "type": "object"
+      },
+      "ChecklistItem": {
+        "additionalProperties": false,
+        "description": "One point of a checklist.",
+        "properties": {
+          "text": {
+            "description": "The point to check or agree on.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "ChecklistItem",
+        "type": "object"
+      },
+      "Choice": {
+        "additionalProperties": false,
+        "description": "A question with options to tap, e.g. \"more stories or a general answer?\".",
+        "properties": {
+          "id": {
+            "description": "Unique within the reply; comes back in `ActionTaken` when she taps it.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "options": {
+            "description": "The options, at least two.",
+            "items": {
+              "$ref": "#/$defs/Option"
+            },
+            "minItems": 2,
+            "title": "Options",
+            "type": "array"
+          },
+          "private": {
+            "default": false,
+            "description": "True: collapsed and not read aloud until she taps it (shared phones).",
+            "title": "Private",
+            "type": "boolean"
+          },
+          "prompt": {
+            "description": "The question.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Prompt",
+            "type": "string",
+            "x-handling": [
+              "translate",
+              "speak"
+            ]
+          },
+          "type": {
+            "const": "choice",
+            "default": "choice",
+            "description": "Which block this is.",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "prompt",
+          "options"
+        ],
+        "title": "Choice",
+        "type": "object"
+      },
+      "Citation": {
+        "additionalProperties": false,
+        "description": "A public source the reply relies on, shown to her.",
+        "properties": {
+          "author": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Who wrote or said it, e.g. the founder in a story.",
+            "title": "Author",
+            "x-handling": [
+              "keep"
+            ]
+          },
+          "id": {
+            "description": "Unique within the reply; blocks refer to it by `source_id`.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "description": "\"story\": a founder's published story. \"official\": a platform's or\ngovernment's own page. \"guide\": a trusted third-party guide.",
+            "enum": [
+              "story",
+              "official",
+              "guide"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "publisher": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The site or organisation that published it.",
+            "title": "Publisher",
+            "x-handling": [
+              "keep"
+            ]
+          },
+          "retrieved_at": {
+            "description": "When Saathi read the page.",
+            "format": "date",
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "title": {
+            "description": "The page title, as published.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title",
+            "type": "string",
+            "x-handling": [
+              "keep"
+            ]
+          },
+          "url": {
+            "description": "The page address.",
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string",
+            "x-handling": [
+              "keep"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "url",
+          "retrieved_at"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "ContactCard": {
+        "additionalProperties": false,
+        "description": "Contact details someone agreed to share, e.g. a mentor who accepted.",
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Email address.",
+            "title": "Email",
+            "x-handling": [
+              "keep"
+            ]
+          },
+          "first_name": {
+            "description": "The person's first name.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "First Name",
+            "type": "string",
+            "x-handling": [
+              "keep"
+            ]
+          },
+          "id": {
+            "description": "Unique within the reply; comes back in `ActionTaken` when she taps it.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "pattern": "^\\+[1-9]\\d{6,14}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Phone number in international format, e.g. +91...",
+            "title": "Phone",
+            "x-handling": [
+              "keep"
+            ]
+          },
+          "private": {
+            "default": true,
+            "description": "Contact details are private by default (shared phones).",
+            "title": "Private",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "contact",
+            "default": "contact",
+            "description": "Which block this is.",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "first_name"
+        ],
+        "title": "ContactCard",
+        "type": "object"
+      },
+      "CopyText": {
+        "additionalProperties": false,
+        "description": "A draft she copies and sends or says herself (message, post, walk-in script).",
+        "properties": {
+          "audience_language": {
+            "description": "The language of the person who will read or hear the draft.",
+            "enum": [
+              "en",
+              "kn",
+              "hi"
+            ],
+            "title": "Audience Language",
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique within the reply; comes back in `ActionTaken` when she taps it.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "description": "The button text, e.g. \"Copy message for the gym\".",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Label",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          },
+          "private": {
+            "default": false,
+            "description": "True: collapsed and not read aloud until she taps it (shared phones).",
+            "title": "Private",
+            "type": "boolean"
+          },
+          "text": {
+            "description": "The draft. Core translates it into `audience_language`, not hers, and\nshows her a preview in her language.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          },
+          "type": {
+            "const": "copy_text",
+            "default": "copy_text",
+            "description": "Which block this is.",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "text",
+          "audience_language"
+        ],
+        "title": "CopyText",
+        "type": "object"
+      },
+      "Link": {
+        "additionalProperties": false,
+        "description": "A link to open, e.g. a platform's sign-up page.",
+        "properties": {
+          "id": {
+            "description": "Unique within the reply; comes back in `ActionTaken` when she taps it.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "description": "The link text.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Label",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          },
+          "private": {
+            "default": false,
+            "description": "True: collapsed and not read aloud until she taps it (shared phones).",
+            "title": "Private",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "link",
+            "default": "link",
+            "description": "Which block this is.",
+            "title": "Type",
+            "type": "string"
+          },
+          "url": {
+            "description": "Where it goes.",
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string",
+            "x-handling": [
+              "keep"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "url"
+        ],
+        "title": "Link",
+        "type": "object"
+      },
+      "MentorCard": {
+        "additionalProperties": false,
+        "description": "A matched mentor from the opt-in list.\n\nHas no contact field by design: contact details reach her only through a\n`ContactCard`, after the mentor accepts.",
+        "properties": {
+          "city": {
+            "description": "The mentor's city.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "City",
+            "type": "string",
+            "x-handling": [
+              "keep"
+            ]
+          },
+          "expertise": {
+            "description": "What the mentor knows about.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Expertise",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          },
+          "first_name": {
+            "description": "The mentor's first name only.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "First Name",
+            "type": "string",
+            "x-handling": [
+              "keep"
+            ]
+          },
+          "id": {
+            "description": "Unique within the reply; comes back in `ActionTaken` when she taps it.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "mentor_id": {
+            "description": "The mentor's id in the mentor feature's opt-in list.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Mentor Id",
+            "type": "string"
+          },
+          "private": {
+            "default": false,
+            "description": "True: collapsed and not read aloud until she taps it (shared phones).",
+            "title": "Private",
+            "type": "boolean"
+          },
+          "reason": {
+            "description": "Why this mentor fits her.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          },
+          "type": {
+            "const": "mentor",
+            "default": "mentor",
+            "description": "Which block this is.",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "mentor_id",
+          "first_name",
+          "city",
+          "expertise",
+          "reason"
+        ],
+        "title": "MentorCard",
+        "type": "object"
+      },
+      "Option": {
+        "additionalProperties": false,
+        "description": "One answer she can pick in a `Choice`.",
+        "properties": {
+          "id": {
+            "description": "Unique within the choice; comes back as `ActionTaken.option_id`.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "description": "What the option says.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Label",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "Option",
+        "type": "object"
+      },
+      "PlaceCard": {
+        "additionalProperties": false,
+        "description": "A business from Google Places. Shown, never read aloud, never stored.\n\nThe UI shows the attribution \"Google Maps\" (untranslated) inside the card.\n`Reply.text` must not repeat its name or address.",
+        "properties": {
+          "address": {
+            "description": "The address, fetched fresh from Google.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Address",
+            "type": "string",
+            "x-handling": [
+              "keep",
+              "ephemeral"
+            ]
+          },
+          "id": {
+            "description": "Unique within the reply; comes back in `ActionTaken` when she taps it.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "maps_url": {
+            "description": "The place's Google Maps link.",
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Maps Url",
+            "type": "string",
+            "x-handling": [
+              "keep",
+              "ephemeral"
+            ]
+          },
+          "name": {
+            "description": "The business name, fetched fresh from Google.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Name",
+            "type": "string",
+            "x-handling": [
+              "keep",
+              "ephemeral"
+            ]
+          },
+          "place_id": {
+            "description": "Google's place ID: the only part of a place core may store.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Place Id",
+            "type": "string"
+          },
+          "private": {
+            "default": false,
+            "description": "True: collapsed and not read aloud until she taps it (shared phones).",
+            "title": "Private",
+            "type": "boolean"
+          },
+          "reason": {
+            "description": "Why Saathi suggests this place, in Saathi's own words.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          },
+          "type": {
+            "const": "place",
+            "default": "place",
+            "description": "Which block this is.",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "place_id",
+          "name",
+          "address",
+          "maps_url",
+          "reason"
+        ],
+        "title": "PlaceCard",
+        "type": "object"
+      },
+      "SafetyTip": {
+        "additionalProperties": false,
+        "description": "A safety or money tip, wherever money or strangers are involved.",
+        "properties": {
+          "id": {
+            "description": "Unique within the reply; comes back in `ActionTaken` when she taps it.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "private": {
+            "default": false,
+            "description": "True: collapsed and not read aloud until she taps it (shared phones).",
+            "title": "Private",
+            "type": "boolean"
+          },
+          "source_id": {
+            "description": "The `Citation.id` of the public advisory the tip comes from.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "text": {
+            "description": "The tip.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string",
+            "x-handling": [
+              "translate",
+              "speak"
+            ]
+          },
+          "type": {
+            "const": "safety",
+            "default": "safety",
+            "description": "Which block this is.",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "source_id"
+        ],
+        "title": "SafetyTip",
+        "type": "object"
+      },
+      "Step": {
+        "additionalProperties": false,
+        "description": "One step of a how-to, with its source.",
+        "properties": {
+          "source_id": {
+            "description": "The `Citation.id` this step comes from; every step shows its source.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "text": {
+            "description": "What to do.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "source_id"
+        ],
+        "title": "Step",
+        "type": "object"
+      },
+      "Steps": {
+        "additionalProperties": false,
+        "description": "Numbered steps, e.g. how to list on a marketplace.",
+        "properties": {
+          "id": {
+            "description": "Unique within the reply; comes back in `ActionTaken` when she taps it.",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "description": "The steps, in order.",
+            "items": {
+              "$ref": "#/$defs/Step"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "private": {
+            "default": false,
+            "description": "True: collapsed and not read aloud until she taps it (shared phones).",
+            "title": "Private",
+            "type": "boolean"
+          },
+          "title": {
+            "description": "What the steps achieve.",
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title",
+            "type": "string",
+            "x-handling": [
+              "translate"
+            ]
+          },
+          "type": {
+            "const": "steps",
+            "default": "steps",
+            "description": "Which block this is.",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "items"
+        ],
+        "title": "Steps",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "What a feature returns for one trigger.",
+    "properties": {
+      "blocks": {
+        "description": "Cards and buttons shown under the text.",
+        "items": {
+          "discriminator": {
+            "mapping": {
+              "checklist": "#/$defs/Checklist",
+              "choice": "#/$defs/Choice",
+              "contact": "#/$defs/ContactCard",
+              "copy_text": "#/$defs/CopyText",
+              "link": "#/$defs/Link",
+              "mentor": "#/$defs/MentorCard",
+              "place": "#/$defs/PlaceCard",
+              "safety": "#/$defs/SafetyTip",
+              "steps": "#/$defs/Steps"
+            },
+            "propertyName": "type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Choice"
+            },
+            {
+              "$ref": "#/$defs/CopyText"
+            },
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "$ref": "#/$defs/Steps"
+            },
+            {
+              "$ref": "#/$defs/Checklist"
+            },
+            {
+              "$ref": "#/$defs/SafetyTip"
+            },
+            {
+              "$ref": "#/$defs/PlaceCard"
+            },
+            {
+              "$ref": "#/$defs/MentorCard"
+            },
+            {
+              "$ref": "#/$defs/ContactCard"
+            }
+          ]
+        },
+        "title": "Blocks",
+        "type": "array"
+      },
+      "citations": {
+        "description": "Sources the reply relies on.",
+        "items": {
+          "$ref": "#/$defs/Citation"
+        },
+        "title": "Citations",
+        "type": "array"
+      },
+      "events": {
+        "description": "Things that happened in this turn that core should know about.",
+        "items": {
+          "const": "contact_logged",
+          "type": "string"
+        },
+        "title": "Events",
+        "type": "array"
+      },
+      "keep": {
+        "description": "Names inside translated text that core must leave untranslated\n(people, towns, platforms).",
+        "items": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "title": "Keep",
+        "type": "array"
+      },
+      "status": {
+        "description": "What kind of reply this is; the UI labels \"general\" answers.",
+        "enum": [
+          "answer",
+          "general",
+          "question",
+          "not_found"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "text": {
+        "description": "What Saathi says: one to three short spoken sentences, in English.\nNo URLs, no lists, and no Google Maps content (names go in place cards).",
+        "minLength": 1,
+        "pattern": "\\S",
+        "title": "Text",
+        "type": "string",
+        "x-handling": [
+          "translate",
+          "speak"
+        ]
+      },
+      "tomorrow_step": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "One small, concrete action for tomorrow. Required for \"answer\" and\n\"general\"; not allowed for \"question\" and \"not_found\".",
+        "title": "Tomorrow Step",
+        "x-handling": [
+          "translate",
+          "speak"
+        ]
+      }
+    },
+    "required": [
+      "status",
+      "text"
+    ],
+    "title": "Reply",
+    "type": "object"
+  },
+  "contract_version": 1
+}

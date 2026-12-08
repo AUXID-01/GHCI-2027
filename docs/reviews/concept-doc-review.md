@@ -1,5 +1,7 @@
 # Concept doc review: contradictions, gaps and over-assumptions
 
+**Status (Dec 8, 2026):** consent items (A1, B4, and the consent side of B6) are superseded by D-20261208-nt-1, which removed consent for now. Applied in the docs and contract v1: A2 (neutral follow-ups), A3 (tracker statuses), A4 (tomorrow's step on final answers only), A7 (safety tips cited), A8 (sign-in after the first logged contact), A11 (§12 coverage), B1 (mentor acceptance by email link), B2 (her location), B5 (collapsed private details; a per-person lock is planned later) and D1 ("1 in 3" removed). Still open: A5, A6, A9, A10, A12, B3, B6–B11, C1–C6, D2–D4.
+
 Dec 8, 2026 · Review only, not a decision. Nothing here changes the concept doc. Each item needs a team ruling, recorded in `docs/log/DECISIONS.md`.
 
 Reviewed: [Concept Doc](../Saathi%20%E2%80%94%20GHCI%2027%20Hackathon%20Concept%20Doc.md) (treated as the problem statement), checked against [tech-notes](../tech-notes.md) and [ARCHITECTURE](../ARCHITECTURE.md). Technical choices are left to the team. Companion review: [contract-review.md](contract-review.md) (is `core/contracts.py` production-ready?).
